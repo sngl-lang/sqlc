@@ -8,15 +8,23 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/sqlc-dev/sqlc/internal/compiler"
 	"github.com/sqlc-dev/sqlc/internal/config"
+	"github.com/sqlc-dev/sqlc/internal/engine/dolphin"
+	"github.com/sqlc-dev/sqlc/internal/engine/postgresql"
+	"github.com/sqlc-dev/sqlc/internal/engine/sqlite"
+	"github.com/sqlc-dev/sqlc/internal/migrations"
 	"github.com/sqlc-dev/sqlc/internal/multierr"
 	"github.com/sqlc-dev/sqlc/internal/opts"
 	"github.com/sqlc-dev/sqlc/internal/plugin"
 	"github.com/sqlc-dev/sqlc/internal/shim"
+	"github.com/sqlc-dev/sqlc/internal/sql/ast"
+	"github.com/sqlc-dev/sqlc/internal/sql/sqlpath"
 )
 
 type (
@@ -39,6 +47,10 @@ type Package struct {
 	Schema  []string
 	Queries []string
 	Request *Request
+	// Statements are the schema's statements in the order sqlc reads them,
+	// each as written, with a migration's down section left out: what
+	// creates the database the queries are written against.
+	Statements []string
 }
 
 // Error is every schema or query error of a package, each at its file,
@@ -58,13 +70,8 @@ func (e *Error) Error() string {
 
 // Config is a configuration's packages as written, before any is analysed:
 // what files each reads.
-func Config(path string) ([]Package, error) {
-	f, err := os.Open(path)
-	if err != nil {
-		return nil, err
-	}
-	defer f.Close()
-	conf, err := config.ParseConfig(f)
+func Config(r io.Reader) ([]Package, error) {
+	conf, err := config.ParseConfig(r)
 	if err != nil {
 		return nil, err
 	}
@@ -120,7 +127,11 @@ func Analyze(ctx context.Context, path string) ([]Package, error) {
 			}
 			return nil, err
 		}
-		out = append(out, Package{Name: sql.Name, Engine: string(sql.Engine), Schema: sql.Schema, Queries: sql.Queries, Request: req})
+		stmts, err := statements(sql.Engine, abs.Schema)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, Package{Name: sql.Name, Engine: string(sql.Engine), Schema: sql.Schema, Queries: sql.Queries, Request: req, Statements: stmts})
 	}
 	return out, nil
 }
@@ -148,4 +159,53 @@ func join(dir string, paths []string) []string {
 		out[i] = filepath.Join(dir, p)
 	}
 	return out
+}
+
+type parser interface {
+	Parse(io.Reader) ([]ast.Statement, error)
+}
+
+func statements(engine config.Engine, schema []string) ([]string, error) {
+	var p parser
+	switch engine {
+	case config.EngineSQLite:
+		p = sqlite.NewParser()
+	case config.EnginePostgreSQL:
+		p = postgresql.NewParser()
+	case config.EngineMySQL:
+		p = dolphin.NewParser()
+	default:
+		return nil, nil
+	}
+	files, err := sqlpath.Glob(schema)
+	if err != nil {
+		return nil, err
+	}
+	var out []string
+	for _, name := range files {
+		blob, err := os.ReadFile(name)
+		if err != nil {
+			return nil, err
+		}
+		contents := migrations.RemoveRollbackStatements(string(blob))
+		contents = migrations.RemovePsqlMetaCommands(contents)
+		stmts, err := p.Parse(strings.NewReader(contents))
+		if err != nil {
+			return nil, err
+		}
+		for _, st := range stmts {
+			raw := st.Raw
+			if raw == nil {
+				continue
+			}
+			end := raw.StmtLocation + raw.StmtLen
+			if raw.StmtLen == 0 || end > len(contents) {
+				end = len(contents)
+			}
+			if text := strings.TrimSpace(contents[raw.StmtLocation:end]); text != "" {
+				out = append(out, strings.TrimSuffix(text, ";"))
+			}
+		}
+	}
+	return out, nil
 }
