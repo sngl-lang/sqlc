@@ -18,6 +18,7 @@ import (
 	"github.com/sqlc-dev/sqlc/internal/engine/dolphin"
 	"github.com/sqlc-dev/sqlc/internal/engine/postgresql"
 	"github.com/sqlc-dev/sqlc/internal/engine/sqlite"
+	"github.com/sqlc-dev/sqlc/internal/inflection"
 	"github.com/sqlc-dev/sqlc/internal/migrations"
 	"github.com/sqlc-dev/sqlc/internal/multierr"
 	"github.com/sqlc-dev/sqlc/internal/opts"
@@ -208,4 +209,10 @@ func statements(engine config.Engine, schema []string) ([]string, error) {
 		}
 	}
 	return out, nil
+}
+
+// Singular is name in the singular, as sqlc names a table's model: `authors`
+// is `author`.
+func Singular(name string) string {
+	return inflection.Singular(inflection.SingularParams{Name: name})
 }
