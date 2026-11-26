@@ -4,13 +4,15 @@
 // - protoc             (unknown)
 // source: plugin/codegen.proto
 
-package plugin
+package pluginrpc
 
 import (
 	context "context"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
+
+	plugin "github.com/sqlc-dev/sqlc/internal/plugin"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -26,7 +28,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type CodegenServiceClient interface {
-	Generate(ctx context.Context, in *GenerateRequest, opts ...grpc.CallOption) (*GenerateResponse, error)
+	Generate(ctx context.Context, in *plugin.GenerateRequest, opts ...grpc.CallOption) (*plugin.GenerateResponse, error)
 }
 
 type codegenServiceClient struct {
@@ -37,8 +39,8 @@ func NewCodegenServiceClient(cc grpc.ClientConnInterface) CodegenServiceClient {
 	return &codegenServiceClient{cc}
 }
 
-func (c *codegenServiceClient) Generate(ctx context.Context, in *GenerateRequest, opts ...grpc.CallOption) (*GenerateResponse, error) {
-	out := new(GenerateResponse)
+func (c *codegenServiceClient) Generate(ctx context.Context, in *plugin.GenerateRequest, opts ...grpc.CallOption) (*plugin.GenerateResponse, error) {
+	out := new(plugin.GenerateResponse)
 	err := c.cc.Invoke(ctx, CodegenService_Generate_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -50,7 +52,7 @@ func (c *codegenServiceClient) Generate(ctx context.Context, in *GenerateRequest
 // All implementations must embed UnimplementedCodegenServiceServer
 // for forward compatibility
 type CodegenServiceServer interface {
-	Generate(context.Context, *GenerateRequest) (*GenerateResponse, error)
+	Generate(context.Context, *plugin.GenerateRequest) (*plugin.GenerateResponse, error)
 	mustEmbedUnimplementedCodegenServiceServer()
 }
 
@@ -58,7 +60,7 @@ type CodegenServiceServer interface {
 type UnimplementedCodegenServiceServer struct {
 }
 
-func (UnimplementedCodegenServiceServer) Generate(context.Context, *GenerateRequest) (*GenerateResponse, error) {
+func (UnimplementedCodegenServiceServer) Generate(context.Context, *plugin.GenerateRequest) (*plugin.GenerateResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Generate not implemented")
 }
 func (UnimplementedCodegenServiceServer) mustEmbedUnimplementedCodegenServiceServer() {}
@@ -75,7 +77,7 @@ func RegisterCodegenServiceServer(s grpc.ServiceRegistrar, srv CodegenServiceSer
 }
 
 func _CodegenService_Generate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GenerateRequest)
+	in := new(plugin.GenerateRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -87,7 +89,7 @@ func _CodegenService_Generate_Handler(srv interface{}, ctx context.Context, dec 
 		FullMethod: CodegenService_Generate_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CodegenServiceServer).Generate(ctx, req.(*GenerateRequest))
+		return srv.(CodegenServiceServer).Generate(ctx, req.(*plugin.GenerateRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }

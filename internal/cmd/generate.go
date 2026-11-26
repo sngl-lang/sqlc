@@ -28,6 +28,7 @@ import (
 	"github.com/sqlc-dev/sqlc/internal/multierr"
 	"github.com/sqlc-dev/sqlc/internal/opts"
 	"github.com/sqlc-dev/sqlc/internal/plugin"
+	"github.com/sqlc-dev/sqlc/internal/pluginrpc"
 	"github.com/sqlc-dev/sqlc/internal/remote"
 	"github.com/sqlc-dev/sqlc/internal/sql/sqlpath"
 )
@@ -407,7 +408,7 @@ func codegen(ctx context.Context, combo config.CombinedSettings, sql OutputPair,
 	default:
 		return "", nil, fmt.Errorf("missing language backend")
 	}
-	client := plugin.NewCodegenServiceClient(handler)
+	client := pluginrpc.NewCodegenServiceClient(handler)
 	resp, err := client.Generate(ctx, req)
 	return out, resp, err
 }
