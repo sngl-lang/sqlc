@@ -11,20 +11,15 @@ import (
 	"io"
 	"os"
 	"path/filepath"
-	"strings"
 
 	"github.com/sqlc-dev/sqlc/internal/compiler"
 	"github.com/sqlc-dev/sqlc/internal/config"
-	"github.com/sqlc-dev/sqlc/internal/engine/dolphin"
-	"github.com/sqlc-dev/sqlc/internal/engine/postgresql"
-	"github.com/sqlc-dev/sqlc/internal/engine/sqlite"
 	"github.com/sqlc-dev/sqlc/internal/inflection"
 	"github.com/sqlc-dev/sqlc/internal/migrations"
 	"github.com/sqlc-dev/sqlc/internal/multierr"
 	"github.com/sqlc-dev/sqlc/internal/opts"
 	"github.com/sqlc-dev/sqlc/internal/plugin"
 	"github.com/sqlc-dev/sqlc/internal/shim"
-	"github.com/sqlc-dev/sqlc/internal/sql/ast"
 	"github.com/sqlc-dev/sqlc/internal/sql/sqlpath"
 )
 
@@ -48,10 +43,17 @@ type Package struct {
 	Schema  []string
 	Queries []string
 	Request *Request
-	// Statements are the schema's statements in the order sqlc reads them,
-	// each as written, with a migration's down section left out: what
-	// creates the database the queries are written against.
-	Statements []string
+	// SchemaFiles are the schema's files in the order sqlc reads them, each
+	// as sqlc reads it: a migration's down section and psql's meta-commands
+	// left out. What creates the database the queries are written against.
+	SchemaFiles []SchemaFile
+}
+
+// SchemaFile is one file of a package's schema.
+type SchemaFile struct {
+	// Name is the file's path relative to the configuration's directory.
+	Name     string
+	Contents string
 }
 
 // Error is every schema or query error of a package, each at its file,
@@ -128,11 +130,11 @@ func Analyze(ctx context.Context, path string) ([]Package, error) {
 			}
 			return nil, err
 		}
-		stmts, err := statements(sql.Engine, abs.Schema)
+		files, err := schemaFiles(dir, abs.Schema)
 		if err != nil {
 			return nil, err
 		}
-		out = append(out, Package{Name: sql.Name, Engine: string(sql.Engine), Schema: sql.Schema, Queries: sql.Queries, Request: req, Statements: stmts})
+		out = append(out, Package{Name: sql.Name, Engine: string(sql.Engine), Schema: sql.Schema, Queries: sql.Queries, Request: req, SchemaFiles: files})
 	}
 	return out, nil
 }
@@ -162,27 +164,12 @@ func join(dir string, paths []string) []string {
 	return out
 }
 
-type parser interface {
-	Parse(io.Reader) ([]ast.Statement, error)
-}
-
-func statements(engine config.Engine, schema []string) ([]string, error) {
-	var p parser
-	switch engine {
-	case config.EngineSQLite:
-		p = sqlite.NewParser()
-	case config.EnginePostgreSQL:
-		p = postgresql.NewParser()
-	case config.EngineMySQL:
-		p = dolphin.NewParser()
-	default:
-		return nil, nil
-	}
+func schemaFiles(dir string, schema []string) ([]SchemaFile, error) {
 	files, err := sqlpath.Glob(schema)
 	if err != nil {
 		return nil, err
 	}
-	var out []string
+	var out []SchemaFile
 	for _, name := range files {
 		blob, err := os.ReadFile(name)
 		if err != nil {
@@ -190,23 +177,11 @@ func statements(engine config.Engine, schema []string) ([]string, error) {
 		}
 		contents := migrations.RemoveRollbackStatements(string(blob))
 		contents = migrations.RemovePsqlMetaCommands(contents)
-		stmts, err := p.Parse(strings.NewReader(contents))
+		rel, err := filepath.Rel(dir, name)
 		if err != nil {
-			return nil, err
+			rel = name
 		}
-		for _, st := range stmts {
-			raw := st.Raw
-			if raw == nil {
-				continue
-			}
-			end := raw.StmtLocation + raw.StmtLen
-			if raw.StmtLen == 0 || end > len(contents) {
-				end = len(contents)
-			}
-			if text := strings.TrimSpace(contents[raw.StmtLocation:end]); text != "" {
-				out = append(out, strings.TrimSuffix(text, ";"))
-			}
-		}
+		out = append(out, SchemaFile{Name: filepath.ToSlash(rel), Contents: contents})
 	}
 	return out, nil
 }
