@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/sqlc-dev/sqlc/internal/migrations"
+	"github.com/sngl-lang/sqlc/internal/migrations"
 )
 
 // Return a list of SQL files in the listed paths.

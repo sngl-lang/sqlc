@@ -4,10 +4,10 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/sqlc-dev/sqlc/internal/metadata"
-	"github.com/sqlc-dev/sqlc/internal/sql/ast"
-	"github.com/sqlc-dev/sqlc/internal/sql/astutils"
-	"github.com/sqlc-dev/sqlc/internal/sql/named"
+	"github.com/sngl-lang/sqlc/internal/metadata"
+	"github.com/sngl-lang/sqlc/internal/sql/ast"
+	"github.com/sngl-lang/sqlc/internal/sql/astutils"
+	"github.com/sngl-lang/sqlc/internal/sql/named"
 )
 
 func validateCopyfrom(n ast.Node) error {

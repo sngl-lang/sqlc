@@ -10,9 +10,9 @@ import (
 	"github.com/pingcap/tidb/pkg/parser"
 	_ "github.com/pingcap/tidb/pkg/parser/test_driver"
 
-	"github.com/sqlc-dev/sqlc/internal/source"
-	"github.com/sqlc-dev/sqlc/internal/sql/ast"
-	"github.com/sqlc-dev/sqlc/internal/sql/sqlerr"
+	"github.com/sngl-lang/sqlc/internal/source"
+	"github.com/sngl-lang/sqlc/internal/sql/ast"
+	"github.com/sngl-lang/sqlc/internal/sql/sqlerr"
 )
 
 func NewParser() *Parser {

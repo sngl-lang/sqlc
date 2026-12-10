@@ -12,7 +12,7 @@ import (
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
 
-	plugin "github.com/sqlc-dev/sqlc/internal/plugin"
+	plugin "github.com/sngl-lang/sqlc/internal/plugin"
 )
 
 // This is a compile-time assertion to ensure that this generated file

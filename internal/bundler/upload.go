@@ -10,11 +10,11 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
-	"github.com/sqlc-dev/sqlc/internal/config"
-	"github.com/sqlc-dev/sqlc/internal/info"
-	"github.com/sqlc-dev/sqlc/internal/plugin"
-	"github.com/sqlc-dev/sqlc/internal/quickdb"
-	pb "github.com/sqlc-dev/sqlc/internal/quickdb/v1"
+	"github.com/sngl-lang/sqlc/internal/config"
+	"github.com/sngl-lang/sqlc/internal/info"
+	"github.com/sngl-lang/sqlc/internal/plugin"
+	"github.com/sngl-lang/sqlc/internal/quickdb"
+	pb "github.com/sngl-lang/sqlc/internal/quickdb/v1"
 )
 
 var ErrNoProject = errors.New(`project uploads require a cloud project

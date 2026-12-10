@@ -11,11 +11,11 @@ import (
 	"github.com/ncruces/go-sqlite3"
 	_ "github.com/ncruces/go-sqlite3/embed"
 
-	"github.com/sqlc-dev/sqlc/internal/engine/dolphin"
-	"github.com/sqlc-dev/sqlc/internal/engine/postgresql"
-	"github.com/sqlc-dev/sqlc/internal/engine/sqlite"
-	"github.com/sqlc-dev/sqlc/internal/sqltest/docker"
-	"github.com/sqlc-dev/sqlc/internal/sqltest/native"
+	"github.com/sngl-lang/sqlc/internal/engine/dolphin"
+	"github.com/sngl-lang/sqlc/internal/engine/postgresql"
+	"github.com/sngl-lang/sqlc/internal/engine/sqlite"
+	"github.com/sngl-lang/sqlc/internal/sqltest/docker"
+	"github.com/sngl-lang/sqlc/internal/sqltest/native"
 )
 
 // PostgreSQLColumnGetter implements ColumnGetter for PostgreSQL using pgxpool.
@@ -50,8 +50,8 @@ func (g *PostgreSQLColumnGetter) GetColumnNames(ctx context.Context, query strin
 // An earlier implementation pulled column metadata straight out of a prepared
 // statement via a forked mysql driver exposing StmtMetadata. That fork
 // required a `replace` directive in go.mod, which broke `go install
-// github.com/sqlc-dev/sqlc/cmd/sqlc@latest` (see
-// https://github.com/sqlc-dev/sqlc/issues/4397). Reading columns from sql.Rows
+// github.com/sngl-lang/sqlc/cmd/sqlc@latest` (see
+// https://github.com/sngl-lang/sqlc/issues/4397). Reading columns from sql.Rows
 // works with the upstream driver and keeps the test covering the same
 // behavior.
 type MySQLColumnGetter struct {

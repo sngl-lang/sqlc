@@ -9,14 +9,14 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/sqlc-dev/sqlc/internal/migrations"
-	"github.com/sqlc-dev/sqlc/internal/multierr"
-	"github.com/sqlc-dev/sqlc/internal/opts"
-	"github.com/sqlc-dev/sqlc/internal/rpcerr"
-	"github.com/sqlc-dev/sqlc/internal/source"
-	"github.com/sqlc-dev/sqlc/internal/sql/ast"
-	"github.com/sqlc-dev/sqlc/internal/sql/sqlerr"
-	"github.com/sqlc-dev/sqlc/internal/sql/sqlpath"
+	"github.com/sngl-lang/sqlc/internal/migrations"
+	"github.com/sngl-lang/sqlc/internal/multierr"
+	"github.com/sngl-lang/sqlc/internal/opts"
+	"github.com/sngl-lang/sqlc/internal/rpcerr"
+	"github.com/sngl-lang/sqlc/internal/source"
+	"github.com/sngl-lang/sqlc/internal/sql/ast"
+	"github.com/sngl-lang/sqlc/internal/sql/sqlerr"
+	"github.com/sngl-lang/sqlc/internal/sql/sqlpath"
 )
 
 // TODO: Rename this interface Engine

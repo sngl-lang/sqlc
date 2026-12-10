@@ -3,8 +3,8 @@ package compiler
 import (
 	"fmt"
 
-	"github.com/sqlc-dev/sqlc/internal/sql/ast"
-	"github.com/sqlc-dev/sqlc/internal/sql/astutils"
+	"github.com/sngl-lang/sqlc/internal/sql/ast"
+	"github.com/sngl-lang/sqlc/internal/sql/astutils"
 )
 
 func findParameters(root ast.Node) ([]paramRef, []error) {

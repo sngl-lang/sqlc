@@ -9,7 +9,7 @@ import (
 	_ "github.com/ncruces/go-sqlite3/driver"
 	_ "github.com/ncruces/go-sqlite3/embed"
 
-	"github.com/sqlc-dev/sqlc/internal/sql/sqlpath"
+	"github.com/sngl-lang/sqlc/internal/sql/sqlpath"
 )
 
 func SQLite(t *testing.T, migrations []string) (*sql.DB, func()) {

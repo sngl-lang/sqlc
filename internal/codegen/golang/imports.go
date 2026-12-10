@@ -5,8 +5,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/sqlc-dev/sqlc/internal/codegen/golang/opts"
-	"github.com/sqlc-dev/sqlc/internal/metadata"
+	"github.com/sngl-lang/sqlc/internal/codegen/golang/opts"
+	"github.com/sngl-lang/sqlc/internal/metadata"
 )
 
 type fileImports struct {

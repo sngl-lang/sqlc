@@ -9,13 +9,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sqlc-dev/sqlc/internal/config"
-	"github.com/sqlc-dev/sqlc/internal/debug"
-	"github.com/sqlc-dev/sqlc/internal/engine/dolphin"
-	"github.com/sqlc-dev/sqlc/internal/engine/postgresql"
-	"github.com/sqlc-dev/sqlc/internal/engine/sqlite"
-	"github.com/sqlc-dev/sqlc/internal/sql/ast"
-	"github.com/sqlc-dev/sqlc/internal/sql/format"
+	"github.com/sngl-lang/sqlc/internal/config"
+	"github.com/sngl-lang/sqlc/internal/debug"
+	"github.com/sngl-lang/sqlc/internal/engine/dolphin"
+	"github.com/sngl-lang/sqlc/internal/engine/postgresql"
+	"github.com/sngl-lang/sqlc/internal/engine/sqlite"
+	"github.com/sngl-lang/sqlc/internal/sql/ast"
+	"github.com/sngl-lang/sqlc/internal/sql/format"
 )
 
 // sqlParser is an interface for SQL parsers

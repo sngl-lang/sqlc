@@ -9,14 +9,14 @@ import (
 	"github.com/ncruces/go-sqlite3"
 	_ "github.com/ncruces/go-sqlite3/embed"
 
-	core "github.com/sqlc-dev/sqlc/internal/analysis"
-	"github.com/sqlc-dev/sqlc/internal/config"
-	"github.com/sqlc-dev/sqlc/internal/opts"
-	"github.com/sqlc-dev/sqlc/internal/shfmt"
-	"github.com/sqlc-dev/sqlc/internal/sql/ast"
-	"github.com/sqlc-dev/sqlc/internal/sql/catalog"
-	"github.com/sqlc-dev/sqlc/internal/sql/named"
-	"github.com/sqlc-dev/sqlc/internal/sql/sqlerr"
+	core "github.com/sngl-lang/sqlc/internal/analysis"
+	"github.com/sngl-lang/sqlc/internal/config"
+	"github.com/sngl-lang/sqlc/internal/opts"
+	"github.com/sngl-lang/sqlc/internal/shfmt"
+	"github.com/sngl-lang/sqlc/internal/sql/ast"
+	"github.com/sngl-lang/sqlc/internal/sql/catalog"
+	"github.com/sngl-lang/sqlc/internal/sql/named"
+	"github.com/sngl-lang/sqlc/internal/sql/sqlerr"
 )
 
 type Analyzer struct {

@@ -3,7 +3,7 @@ package ast
 import (
 	"strings"
 
-	"github.com/sqlc-dev/sqlc/internal/sql/format"
+	"github.com/sngl-lang/sqlc/internal/sql/format"
 )
 
 type UpdateStmt struct {

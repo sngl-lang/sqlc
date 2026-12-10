@@ -1,8 +1,8 @@
 package dolphin
 
 import (
-	"github.com/sqlc-dev/sqlc/internal/sql/ast"
-	"github.com/sqlc-dev/sqlc/internal/sql/catalog"
+	"github.com/sngl-lang/sqlc/internal/sql/ast"
+	"github.com/sngl-lang/sqlc/internal/sql/catalog"
 )
 
 func defaultSchema(name string) *catalog.Schema {

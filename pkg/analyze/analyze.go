@@ -12,15 +12,15 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/sqlc-dev/sqlc/internal/compiler"
-	"github.com/sqlc-dev/sqlc/internal/config"
-	"github.com/sqlc-dev/sqlc/internal/inflection"
-	"github.com/sqlc-dev/sqlc/internal/migrations"
-	"github.com/sqlc-dev/sqlc/internal/multierr"
-	"github.com/sqlc-dev/sqlc/internal/opts"
-	"github.com/sqlc-dev/sqlc/internal/plugin"
-	"github.com/sqlc-dev/sqlc/internal/shim"
-	"github.com/sqlc-dev/sqlc/internal/sql/sqlpath"
+	"github.com/sngl-lang/sqlc/internal/compiler"
+	"github.com/sngl-lang/sqlc/internal/config"
+	"github.com/sngl-lang/sqlc/internal/inflection"
+	"github.com/sngl-lang/sqlc/internal/migrations"
+	"github.com/sngl-lang/sqlc/internal/multierr"
+	"github.com/sngl-lang/sqlc/internal/opts"
+	"github.com/sngl-lang/sqlc/internal/plugin"
+	"github.com/sngl-lang/sqlc/internal/shim"
+	"github.com/sngl-lang/sqlc/internal/sql/sqlpath"
 )
 
 type (

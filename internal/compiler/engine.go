@@ -4,17 +4,17 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/sqlc-dev/sqlc/internal/analyzer"
-	"github.com/sqlc-dev/sqlc/internal/config"
-	"github.com/sqlc-dev/sqlc/internal/dbmanager"
-	"github.com/sqlc-dev/sqlc/internal/engine/dolphin"
-	"github.com/sqlc-dev/sqlc/internal/engine/postgresql"
-	pganalyze "github.com/sqlc-dev/sqlc/internal/engine/postgresql/analyzer"
-	"github.com/sqlc-dev/sqlc/internal/engine/sqlite"
-	sqliteanalyze "github.com/sqlc-dev/sqlc/internal/engine/sqlite/analyzer"
-	"github.com/sqlc-dev/sqlc/internal/opts"
-	"github.com/sqlc-dev/sqlc/internal/sql/catalog"
-	"github.com/sqlc-dev/sqlc/internal/x/expander"
+	"github.com/sngl-lang/sqlc/internal/analyzer"
+	"github.com/sngl-lang/sqlc/internal/config"
+	"github.com/sngl-lang/sqlc/internal/dbmanager"
+	"github.com/sngl-lang/sqlc/internal/engine/dolphin"
+	"github.com/sngl-lang/sqlc/internal/engine/postgresql"
+	pganalyze "github.com/sngl-lang/sqlc/internal/engine/postgresql/analyzer"
+	"github.com/sngl-lang/sqlc/internal/engine/sqlite"
+	sqliteanalyze "github.com/sngl-lang/sqlc/internal/engine/sqlite/analyzer"
+	"github.com/sngl-lang/sqlc/internal/opts"
+	"github.com/sngl-lang/sqlc/internal/sql/catalog"
+	"github.com/sngl-lang/sqlc/internal/x/expander"
 )
 
 type Compiler struct {

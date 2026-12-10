@@ -1,4 +1,4 @@
-module github.com/sqlc-dev/sqlc/endtoend
+module github.com/sngl-lang/sqlc/endtoend
 
 go 1.24.0
 

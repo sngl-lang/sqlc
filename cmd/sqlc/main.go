@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"github.com/sqlc-dev/sqlc/internal/cmd"
+	"github.com/sngl-lang/sqlc/internal/cmd"
 )
 
 func main() {

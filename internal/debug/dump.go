@@ -7,7 +7,7 @@ import (
 
 	"github.com/davecgh/go-spew/spew"
 
-	"github.com/sqlc-dev/sqlc/internal/opts"
+	"github.com/sngl-lang/sqlc/internal/opts"
 )
 
 var Active bool

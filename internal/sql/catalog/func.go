@@ -3,8 +3,8 @@ package catalog
 import (
 	"errors"
 
-	"github.com/sqlc-dev/sqlc/internal/sql/ast"
-	"github.com/sqlc-dev/sqlc/internal/sql/sqlerr"
+	"github.com/sngl-lang/sqlc/internal/sql/ast"
+	"github.com/sngl-lang/sqlc/internal/sql/sqlerr"
 )
 
 // Function describes a database function
